@@ -99,6 +99,7 @@ jobs:
         # rm -rf packages
         rm -rf *initramfs*
         rm -rf *bl2.bin
+        cd openwrt/bin/targets
         echo "FIRMWARE=$PWD" >> $GITHUB_ENV
 
     - name: Upload firmware directory
