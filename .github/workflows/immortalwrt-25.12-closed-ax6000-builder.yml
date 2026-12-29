@@ -12,7 +12,7 @@ env:
   CONFIG_FILE: redmi-ax6000-closed.config
   DIY_P1_SH: diy-part1-ax6000.sh
   DIY_P2_SH: diy-part2-closed-ax6000.sh
-  UPLOAD_BIN_DIR: true
+  UPLOAD_BIN_DIR: false
   UPLOAD_FIRMWARE: true
   UPLOAD_RELEASE: true
   FIRMWARE_TAG: immortalwrt-ax6000-25.12-closed
@@ -96,7 +96,9 @@ jobs:
       if: env.UPLOAD_FIRMWARE == 'true' && !cancelled()
       run: |
         cd openwrt/bin/targets/*/*
-        rm -rf packages
+        # rm -rf packages
+        rm -rf *initramfs*
+        rm -rf *bl2.bin
         echo "FIRMWARE=$PWD" >> $GITHUB_ENV
 
     - name: Upload firmware directory
