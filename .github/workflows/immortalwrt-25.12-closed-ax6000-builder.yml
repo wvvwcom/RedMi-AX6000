@@ -99,7 +99,6 @@ jobs:
         # rm -rf packages
         rm -rf *initramfs*
         rm -rf *bl2.bin
-        cd openwrt/bin/targets
         echo "FIRMWARE=$PWD" >> $GITHUB_ENV
 
     - name: Upload firmware directory
@@ -107,7 +106,7 @@ jobs:
       if: env.UPLOAD_FIRMWARE == 'true' && !cancelled()
       with:
         name: OpenWrt_firmware${{ env.DEVICE_NAME }}${{ env.FILE_DATE }}
-        path: ${{ env.FIRMWARE }}
+        path: openwrt/bin/targets
 
     - name: Generate release tag
       id: tag
