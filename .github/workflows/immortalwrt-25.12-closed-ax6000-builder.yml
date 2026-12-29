@@ -106,7 +106,7 @@ jobs:
       if: env.UPLOAD_FIRMWARE == 'true' && !cancelled()
       with:
         name: OpenWrt_firmware${{ env.DEVICE_NAME }}${{ env.FILE_DATE }}
-        path: openwrt/bin/targets
+        path: openwrt/bin
 
     - name: Generate release tag
       id: tag
